@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Fulfulde</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f7f4;
+    text-align:center;
+    padding:20px;
+    margin:0;
+}
+
+header{
+    background:#1b5e20;
+    color:white;
+    padding:20px;
+    border-radius:12px;
+}
+
+h1{
+    margin:0;
+}
+
+.search{
+    width:100%;
+    max-width:500px;
+    padding:12px;
+    margin:15px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    margin:20px auto;
+    max-width:600px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.ful{
+    font-size:28px;
+    font-weight:bold;
+    color:#1b5e20;
+}
+
+.eng{
+    font-size:18px;
+    margin-top:10px;
+    color:#444;
+}
+
+button{
+    padding:12px 18px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
+    background:#2e7d32;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+
+.section{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:15px;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+    text-align:left;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+footer{
+    margin-top:20px;
+    color:#666;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Learn Fulfulde</h1>
+<p>Fulani Language Learning App</p>
+</header>
+
+<input class="search" id="search" placeholder="Search phrase...">
+
+<div class="card">
+<div class="ful" id="ful"></div>
+<div class="eng" id="eng"></div>
+
+<button onclick="prev()">Prev</button>
+<button onclick="speak()">Speak</button>
+<button onclick="next()">Next</button>
+<button onclick="quiz()">Quiz</button>
+</div>
+
+<!-- SUPPORT SECTION -->
+<div class="section">
+
+<h2>Support & Contact</h2>
+
+<p>If you need help or want to support this project:</p>
+
+<button onclick="window.open('https://wa.me/2349123364015','_blank')">
+WhatsApp Support
+</button>
+
+<button onclick="window.open('https://t.me/sadiqtecha','_blank')">
+Telegram Support
+</button>
+
+</div>
+
+<!-- DEVELOPER SECTION -->
+<div class="section">
+
+<h2>Developer Profile</h2>
+
+<p><b>Sadiq Shuaibu</b></p>
+
+<p>
+Aspiring Computer Science student passionate about
+software development, educational technology and cybersecurity.
+</p>
+
+<h3>Interests</h3>
+<ul>
+<li>Web Development</li>
+<li>Software Development</li>
+<li>Cybersecurity</li>
+<li>AI & Educational Technology</li>
+</ul>
+
+<h3>Project</h3>
+<p><b>Fulfulde Learning App</b></p>
+<p>
+A simple language learning platform designed to help users
+learn Fulfulde through interactive phrases and quizzes.
+</p>
+
+</div>
+
+<footer>
+Fulfulde Learning App • Built for learning and cultural preservation
+</footer>
+
+<script>
+
+const phrases = [
+{f:"Mihofnima",e:"Hello"},
+{f:"No'awani?",e:"How are you?"},
+{f:"Mido jam",e:"I am fine"},
+{f:"Useni",e:"Please"},
+{f:"Miyotti",e:"Thank you"},
+{f:"Jabbama",e:"You're welcome"},
+{f:"Jippu jam",e:"Goodbye"},
+{f:"Hokkam wakkati",e:"Excuse me"},
+{f:"Wadu muyal",e:"I am sorry"},
+{f:"No indema?",e:"What is your name?"},
+{f:"Min inde am",e:"My name is"},
+{f:"Eh",e:"Yes"},
+{f:"Na non",e:"No"},
+{f:"Vallude",e:"Help"},
+{f:"Ndiyam",e:"Water"},
+{f:"Nyamdu",e:"Food"},
+{f:"Baaba",e:"Father"},
+{f:"Nene",e:"Mother"},
+{f:"Sobaajo",e:"Friend"},
+{f:"Sudu",e:"House"},
+{f:"Wuro",e:"Village"},
+{f:"Janngirde",e:"School"},
+{f:"Deftere",e:"Book"},
+{f:"Wayam",e:"Phone"},
+{f:"Mota",e:"Car"},
+{f:"Laawol",e:"Road"},
+{f:"Cede",e:"Money"},
+{f:"Kasuwa",e:"Market"}
+];
+
+let i = 0;
+
+function show(){
+document.getElementById("ful").innerText = phrases[i].f;
+document.getElementById("eng").innerText = phrases[i].e;
+}
+
+function next(){
+i = (i + 1) % phrases.length;
+show();
+}
+
+function prev(){
+i = (i - 1 + phrases.length) % phrases.length;
+show();
+}
+
+function speak(){
+let msg = new SpeechSynthesisUtterance(phrases[i].f);
+msg.lang = "fr-FR";
+speechSynthesis.speak(msg);
+}
+
+function quiz(){
+let q = phrases[Math.floor(Math.random()*phrases.length)];
+let ans = prompt("Translate: " + q.e);
+
+if(ans && ans.toLowerCase().trim() === q.f.toLowerCase().trim()){
+alert("Correct!");
+}else{
+alert("Answer: " + q.f);
+}
+}
+
+document.getElementById("search").addEventListener("input", function(){
+let val = this.value.toLowerCase();
+
+let found = phrases.find(p =>
+p.f.toLowerCase().includes(val) ||
+p.e.toLowerCase().includes(val)
+);
+
+if(found){
+document.getElementById("ful").innerText = found.f;
+document.getElementById("eng").innerText = found.e;
+}
+});
+
+show();
+
+</script>
+
+</body>
+</html>
